@@ -1,0 +1,129 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "path": ".gitignore",
+      "sha256": "e534740fff39873b44a54bd3564ecb6ee52fe4776ae199f108841f96eb2ebf1e"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "sha256": "a8405a0d676f82e209de7f5f1f656808c0a6c88d4fb59fb1dbfc566df1f11c41"
+    },
+    {
+      "path": "data/cost-assumptions.csv",
+      "sha256": "c9dbebda31f8cf27d756dc01ca96df66703700b98f59bd3602303cbbbc527394"
+    },
+    {
+      "path": "data/inventory.csv",
+      "sha256": "b734f5a06d456832daa58e297e64611e3b00c3170e8355268bfe29788cc94ff0"
+    },
+    {
+      "path": "data/raci.csv",
+      "sha256": "bbee662ffaaa5ea885d9556d4c48a2c3b8505159c390d96ccf14f29776235a78"
+    },
+    {
+      "path": "data/risks.csv",
+      "sha256": "3378f1a24b551d8d47c1f489ddc05f6f38dc416e3638b03389b5657308b027fe"
+    },
+    {
+      "path": "data/waves.csv",
+      "sha256": "f1ae52d5b8400835b91c83ebf9e3158e9ac607c9ccae36e3f140968aab37645b"
+    },
+    {
+      "path": "docs/BENEFITS.md",
+      "sha256": "a4d02ee74aac66f108266264db9ee859ef2c6c959454fd1398da2feb04eb0629"
+    },
+    {
+      "path": "docs/CASE.md",
+      "sha256": "800bac97de12457703f459e33bfa70e5bea84d00d49072ef3c6ed4bee9444d74"
+    },
+    {
+      "path": "docs/CHARTER.md",
+      "sha256": "c1f24d587f625e4f9087b6353367ba0a1f66bad3d436859982ac5f86d07f55ae"
+    },
+    {
+      "path": "docs/CUTOVER.md",
+      "sha256": "f667d97d8219c5b64edc4a15c196ef983da4882d3590d4066d4f57ca55a5606f"
+    },
+    {
+      "path": "docs/DASHBOARD.md",
+      "sha256": "a185d3e6c0d522074b90e9ee8d8d31126ec4d1a77c60496bbf9235ab0bf0e024"
+    },
+    {
+      "path": "docs/DECISIONS.md",
+      "sha256": "4ffcb00d3314620a4d6ca2f8e49f2d5506c80afff884e0cb9b07067e5c1ebf91"
+    },
+    {
+      "path": "docs/DEPENDENCIES.md",
+      "sha256": "c39e9329e0c0e03a61ba7b2e7a25907ef218bf3f348db4ab2d283ee2939b90a7"
+    },
+    {
+      "path": "docs/ENGAGEMENT.md",
+      "sha256": "ea7b8b82be2332bdfb9c6329faed6b482842db9217aa48144bde22ed0569c262"
+    },
+    {
+      "path": "docs/PLAN.md",
+      "sha256": "dc7f5c6bb2e0b73deaf0abee96f716349e0feb33ede6919b53aa93a9c752eb47"
+    },
+    {
+      "path": "docs/PROVIDERS.md",
+      "sha256": "6732700e49a332cd18f998f33da941f7307b3ba5874761f4d8f190508bbf61eb"
+    },
+    {
+      "path": "docs/QUALIFICATION.md",
+      "sha256": "c453b166337834dbb7d7028e82f2f48fb02f8fa5160c6da3f579deb0399c1d90"
+    },
+    {
+      "path": "docs/RACI-NOTES.md",
+      "sha256": "fbb4731dd02118f1e71f5af0c7b914affc8ff87e84a2208aa8d28f8e2af782bf"
+    },
+    {
+      "path": "docs/WAVES.md",
+      "sha256": "14188e8999ac7b8d287e0f3953b9a4e7b16d65d81db729664b6d3f309eabef80"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "cd08e88c3fa4c09d3f800a464b7a55e84b3b8c642c4a120cffe8260cd5ee83c4"
+    },
+    {
+      "path": "PRIVACY.md",
+      "sha256": "c6d6b10545de689a716fb26394bd0422202d585f493d6fdd8797c6412fd357fe"
+    },
+    {
+      "path": "publish-repository.ps1",
+      "sha256": "8f6f9b9898e4aeed126805c646df19170c5d49a7059892c5b890a9bb2eacd3c3"
+    },
+    {
+      "path": "README.md",
+      "sha256": "c56d2c8fb6cf35e6e9cb0383bd3b9c38b3a6d6c981810357ae7914ef527e41e3"
+    },
+    {
+      "path": "scripts/update-manifest.ps1",
+      "sha256": "57e5e9019b0e9c0ce00c15d85e0a4d79801f7384196486f5e11cce504c5399a9"
+    },
+    {
+      "path": "scripts/validate-repository.ps1",
+      "sha256": "bc08ae906bc070fd89b3f1f9ab40991993dc659a5c72b76385ca32ec3f01ef52"
+    },
+    {
+      "path": "SOURCES.md",
+      "sha256": "d458c9789d9389f5f967d7767c44b64148a6a17b9d3cd273fd74d55b8eabcd55"
+    },
+    {
+      "path": "START-HERE.md",
+      "sha256": "fe022fa3cc537e91309e3c285701e951369f10bcaaa6b846f34964224d6b7b9e"
+    },
+    {
+      "path": "START-PUBLISH.md",
+      "sha256": "5d3d8a1d3caabd31c72321dce0302b96a24f15e7f030d9735c3a8e43942c79d1"
+    },
+    {
+      "path": "tests/test-publishing.ps1",
+      "sha256": "50d200b5ac99e4f21cd30464c55fe5152b17d58dd4edf25ce30b43b2f1b50cd3"
+    },
+    {
+      "path": "VALIDATION.md",
+      "sha256": "d2e7cc127aa8f35e9161706847b04ebaba918ac289126a43cdb73184d5194c66"
+    }
+  ]
+}
