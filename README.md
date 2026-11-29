@@ -192,13 +192,50 @@ Public references are recorded in [SOURCES.md](SOURCES.md).
 
 ---
 
-## 🛠️ Local Validation
+## 🛠️ Repository Validation
 
 The documentation can be read directly on GitHub.
 
-To run the repository validation script from the repository root:
+Review [VALIDATION.md](VALIDATION.md) for the repository checks,
+recorded results, and limitations.
 
-### Windows PowerShell
+The validation script is available at
+[scripts/validate-repository.ps1](scripts/validate-repository.ps1).
 
-```powershell
-powershell -NoProfile -File ./scripts/validate-repository.ps1
+The integrity manifest requires an update to reflect the revised
+README and dependency documentation. Until that update is completed,
+the default validation will flag those files as changed.
+
+Repository validation does not validate a real voice environment
+or establish migration readiness.
+
+---
+
+## ♻️ Reuse & Publishing
+
+Review the [MIT License](LICENSE), preserve required attribution,
+and use fictional, non-sensitive examples.
+
+For publishing instructions, see [START-PUBLISH.md](START-PUBLISH.md).
+
+Review the instructions and configuration before executing commands.
+Preparation and validation are separate from publication.
+
+---
+
+## 🌐 Continue Learning & Connect
+
+Part of the
+[James D. McClain Technology & Learning Lab](https://github.com/jdmc-services):
+enterprise infrastructure, communications, cybersecurity, practical AI,
+and workforce development.
+
+- 📚 [Open Technology Learning Lab](https://github.com/jdmc-services/open-technology-learning-lab)
+- 🧰 [GitHub Portfolio & Skill-Validation Guide](https://github.com/jdmc-services/open-technology-learning-lab/blob/main/guides/github-portfolio-guide.md)
+- 🤝 [Connect on LinkedIn](https://www.linkedin.com/in/jdmcclain/)
+
+For professional opportunities, technical workshops, mentoring,
+or educational collaboration, connect through LinkedIn.
+
+**Keep public contributions and inquiries free of confidential
+or sensitive information.**
