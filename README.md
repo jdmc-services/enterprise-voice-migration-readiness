@@ -2,17 +2,113 @@
 
 **Plan the migration. Protect service continuity. Verify the outcome.**
 
-A synthetic enterprise voice and number-porting case study demonstrating
-how to organize dependencies, assign accountability, evaluate readiness,
-and control migration risk.
+Explore how to organize an enterprise voice migration, identify
+dependencies, assign accountability, and make evidence-based
+go/no-go decisions.
 
 Built for technology leaders, architects, practitioners, educators,
 and students developing practical infrastructure skills.
 
-> 🧪 **Educational portfolio:** All case records, organizations, locations,
+> 🧪 **Educational portfolio:** Case records, organizations, locations,
 > schedules, commercial figures, and modeled results are fictional.
-> This repository is not a production deployment guide or a record of
-> employer or client work.
+> This repository demonstrates planning methods—not a production
+> deployment or verified client outcome.
+
+---
+
+## ⚡ Try It: Is This Migration Wave Ready?
+
+**Time:** 5–10 minutes  
+**Prerequisites:** None  
+**Your output:** A short go/no-go recommendation
+
+### The Fictional Scenario
+
+A fictional organization plans to migrate 100 telephone numbers
+to a replacement voice service this weekend.
+
+The team reports:
+
+- Number inventory and service owners are confirmed.
+- Transfer authorization is complete.
+- Representative inbound and outbound calls passed testing.
+- Support staff and provider contacts are available.
+- The change window is approved.
+- A recovery procedure is documented.
+
+However, the team has **not tested whether calls reach the designated
+backup destination when the primary route fails**.
+
+The project sponsor asks:
+
+> “Normal calls work. Can we proceed and test failover afterward?”
+
+This exercise excludes emergency calling and other life-safety services.
+
+### Your Task
+
+Write four short answers:
+
+1. **Decision:** Proceed, proceed with conditions, or defer?
+2. **Impact:** What could happen if the untested dependency fails?
+3. **Evidence:** What must be verified before the decision is accepted?
+4. **Authority:** Who recommends the decision, and who may authorize it?
+
+An approved change window does not establish technical readiness.
+
+### What Done Looks Like
+
+Your recommendation:
+
+- Connects the missing test to a specific service risk.
+- Identifies responsible engineering and service-owner roles.
+- Describes expected test results and retained evidence.
+- Explains whether recovery is feasible within the change window.
+- Identifies the required acceptance or risk-acceptance authority.
+
+“Test failover” is not enough. Explain what should happen,
+how it will be observed, and what would stop the migration.
+
+<details>
+<summary>🔎 Compare your reasoning with an example recommendation</summary>
+
+### Example: Defer Until the Required Dependency Is Validated
+
+**Recommendation:** Defer this wave unless the required failover test
+is completed and accepted before the go/no-go deadline.
+
+**Reason:** Normal-call tests do not establish continuity when the
+primary route fails. The backup destination may be unreachable,
+incorrectly configured, or unable to handle the traffic.
+
+**Required evidence:**
+
+- An authorized test procedure with expected results.
+- Confirmation that the backup destination receives representative calls.
+- Observations of routing, caller identity, audio, and required features.
+- Confirmation of how normal routing is restored.
+- Recorded defects, corrections, retest results, and acceptance.
+- Confirmation that recovery remains feasible after number transfer.
+
+Returning numbers to the previous provider must not be assumed immediate.
+
+**Ownership:** The responsible voice engineer coordinates validation
+with the provider and affected service owner. The designated change
+and risk authorities make the final decision under organizational policy.
+
+**Possible alternative:** A conditional decision may be defensible if
+the organization establishes that this dependency is not mandatory
+for the wave, validates an acceptable temporary alternative, and obtains
+authorized acceptance of the residual risk.
+
+Schedule pressure alone is not evidence that the risk is acceptable.
+
+</details>
+
+### Continue Learning
+
+Review the [Dependency Checklist](docs/DEPENDENCIES.md) and
+[Cutover Plan](docs/CUTOVER.md), then complete the extended exercise below.
 
 ---
 
@@ -32,25 +128,23 @@ during an enterprise communications migration.
 - **Verify completion:** Distinguish installation and reported progress
   from accepted service operation.
 
-The emphasis is on architecture judgment, service resilience, delivery
-discipline, and clear technical communication.
+The emphasis is on architecture judgment, service resilience,
+delivery discipline, and clear technical communication.
 
 ---
 
-## 🚀 Start Here
+## 🗺️ Explore the Full Case
 
-Begin with [START-HERE.md](START-HERE.md) for a five-minute introduction.
-
-Then follow this route:
+Begin with [START-HERE.md](START-HERE.md) for a guided introduction.
 
 | Step | Resource | Purpose |
 |---|---|---|
-| **1. Understand the scenario** | [Case overview](docs/CASE.md) | Review the fictional scope, constraints, and objectives |
-| **2. Examine dependencies** | [Dependency checklist](docs/DEPENDENCIES.md) | Identify prerequisites and required evidence |
-| **3. Review sequencing** | [Wave plan](docs/WAVES.md) | Explore how services are grouped and scheduled |
-| **4. Evaluate risk** | [Risk register](data/risks.csv) | Review risks, ownership, and proposed responses |
-| **5. Assess execution** | [Cutover plan](docs/CUTOVER.md) | Examine readiness, testing, escalation, and recovery |
-| **6. Question the benefits** | [Benefit model](docs/BENEFITS.md) | Separate assumptions and modeled value from verified outcomes |
+| **1. Understand the scenario** | [Case Overview](docs/CASE.md) | Review the fictional scope, constraints, and objectives |
+| **2. Examine dependencies** | [Dependency Checklist](docs/DEPENDENCIES.md) | Identify prerequisites and required evidence |
+| **3. Review sequencing** | [Wave Plan](docs/WAVES.md) | Explore how services are grouped and scheduled |
+| **4. Evaluate risk** | [Risk Register](data/risks.csv) | Review risks, ownership, and proposed responses |
+| **5. Assess execution** | [Cutover Plan](docs/CUTOVER.md) | Examine readiness, testing, escalation, and recovery |
+| **6. Question the benefits** | [Benefit Model](docs/BENEFITS.md) | Separate assumptions and modeled value from verified outcomes |
 
 ---
 
@@ -66,8 +160,9 @@ Then follow this route:
 | **Delivery governance** | Connecting tasks, risks, decisions, and acceptance responsibilities |
 | **Technical communication** | Explaining recommendations to technical and nontechnical audiences |
 
-**These artifacts demonstrate a planning method. They do not establish
-verified implementation performance or production readiness.**
+These artifacts demonstrate a planning method.
+They do not establish verified implementation performance
+or production readiness.
 
 ---
 
@@ -84,11 +179,12 @@ verified implementation performance or production readiness.**
 
 ---
 
-## 🧩 Hands-On Portfolio Exercise
+## 🧩 Extended Portfolio Exercise
 
 ### Assignment
 
-Assess whether one fictional migration wave is ready to proceed.
+Prepare a readiness recommendation for one fictional migration wave
+from the full case.
 
 ### Why It Matters
 
@@ -97,11 +193,11 @@ users, and recovery options. A schedule alone does not establish readiness.
 
 ### Your Tasks
 
-1. Read the [case overview](docs/CASE.md) and
-   [cutover plan](docs/CUTOVER.md).
+1. Read the [Case Overview](docs/CASE.md) and
+   [Cutover Plan](docs/CUTOVER.md).
 2. Select one fictional migration wave.
 3. Identify its dependencies, accountable owner, and acceptance authority.
-4. Define go/no-go criteria, test evidence, and recovery constraints.
+4. Define go/no-go criteria, required evidence, and recovery constraints.
 5. Recommend whether to proceed, defer, or proceed with stated conditions.
 6. Obtain peer feedback and document your revisions.
 
@@ -109,8 +205,10 @@ users, and recovery options. A schedule alone does not establish readiness.
 
 - Use fictional, non-sensitive information only.
 - Distinguish facts, assumptions, and unanswered questions.
-- Reference source materials and identify your own contribution.
-- Do not represent this exercise as employment or production experience.
+- Separate proposed tests from tests actually performed.
+- Reference source materials and identify your contribution.
+- Disclose relevant tools and AI assistance.
+- Do not represent the exercise as employment or production experience.
 
 ### What Done Looks Like
 
@@ -151,7 +249,7 @@ Number IDs are non-dialable identifiers.
 
 Do not add:
 
-- Employer or client information.
+- Confidential employer or client information.
 - Real telephone inventories or location records.
 - Patient, student, customer, or personnel records.
 - Credentials, tokens, private keys, or account numbers.
@@ -161,7 +259,7 @@ Do not add:
 Keep real implementation information in authorized private systems.
 
 See [PRIVACY.md](PRIVACY.md) and
-[engagement boundaries](docs/ENGAGEMENT.md) for additional guidance.
+[Engagement Boundaries](docs/ENGAGEMENT.md) for additional guidance.
 
 ---
 
@@ -176,6 +274,7 @@ For any real implementation, confirm:
 - Contractual responsibilities and transfer authorization.
 - Product versions, licensing, and technical compatibility.
 - Security controls, testing procedures, and support ownership.
+- Recovery options and provider-specific restoration constraints.
 
 Product or provider references, where present, identify technical
 context or public sources. They do not imply affiliation, endorsement,
@@ -185,8 +284,8 @@ certification, or a commercial relationship.
 Real emergency-service validation requires an authorized,
 coordinated procedure.
 
-This repository does not certify legal compliance, interoperability,
-or deployment readiness.
+This repository does not authorize production testing or certify
+legal compliance, interoperability, or deployment readiness.
 
 Public references are recorded in [SOURCES.md](SOURCES.md).
 
@@ -202,23 +301,27 @@ recorded results, and limitations.
 The validation script is available at
 [scripts/validate-repository.ps1](scripts/validate-repository.ps1).
 
-The integrity manifest requires an update to reflect the revised
-README and dependency documentation. Until that update is completed,
-the default validation will flag those files as changed.
+When files covered by the integrity manifest change,
+review those changes and update the manifest before expecting
+the default integrity check to pass.
 
-Repository validation does not validate a real voice environment
-or establish migration readiness.
+A successful repository check applies only to the conditions
+implemented by that check. It does not validate a real voice environment,
+guarantee privacy, or establish migration readiness.
 
 ---
 
 ## ♻️ Reuse & Publishing
 
-Review the [MIT License](LICENSE), preserve required attribution,
-and use fictional, non-sensitive examples.
+Review the [MIT License](LICENSE) and preserve required notices
+and attribution. Third-party materials remain subject to their own terms.
+
+Use fictional, non-sensitive examples in public learning contributions.
 
 For publishing instructions, see [START-PUBLISH.md](START-PUBLISH.md).
 
-Review the instructions and configuration before executing commands.
+Review the instructions, target destination, visibility,
+and configuration before executing commands.
 Preparation and validation are separate from publication.
 
 ---
