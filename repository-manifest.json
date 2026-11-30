@@ -55,7 +55,7 @@
     },
     {
       "path": "docs/DEPENDENCIES.md",
-      "sha256": "c39e9329e0c0e03a61ba7b2e7a25907ef218bf3f348db4ab2d283ee2939b90a7"
+      "sha256": "bb844e2b192b6c51f18dff2d01319a2ea90f41eb968d1ca29bf94f87005d8026"
     },
     {
       "path": "docs/ENGAGEMENT.md",
@@ -95,7 +95,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "40adc0c19afd2a883a21b448d55606574e6c77071136d2e97791ad8c197676c3"
+      "sha256": "bdd1bbc6869177dab1aaab4147213ae84463a4c8e81329da0a8e734e8c8843a4"
     },
     {
       "path": "scripts/update-manifest.ps1",
