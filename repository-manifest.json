@@ -103,7 +103,47 @@
     },
     {
       "path": "scripts/validate-repository.ps1",
-      "sha256": "bc08ae906bc070fd89b3f1f9ab40991993dc659a5c72b76385ca32ec3f01ef52"
+      "sha256": "4ebd47ef192764fd1626de1c5140ecec17c0466492f5170aecc425e0ffbd026e"
+    },
+    {
+      "path": "simulator/app.js",
+      "sha256": "af1ef095b5bef07996d572ae1d8844c4f38df2c924a5a8251019159cd0e8170a"
+    },
+    {
+      "path": "simulator/assets/enterprise-voice-architecture.svg",
+      "sha256": "5af50ff65095e38cb158a547b45f603b66445f6e45573618dcddba18d77e1682"
+    },
+    {
+      "path": "simulator/assets/migration-lifecycle.svg",
+      "sha256": "8b03229a18413cd0be4b2533573d620d361e02d01c03dd1ab69dd1ffc989f2a0"
+    },
+    {
+      "path": "simulator/data/decision-scenarios.json",
+      "sha256": "f3fb42632a2c994ec5c18de2c1548090ce621697649ec5917ab3eab59c8dda8e"
+    },
+    {
+      "path": "simulator/data/knowledge-checks.json",
+      "sha256": "4d029cba7cc495c5f1fd0ab9b871ccfe5a9705e3f774a5eca204d114dba21f4a"
+    },
+    {
+      "path": "simulator/data/readiness-gates.json",
+      "sha256": "b21b2d80e80831a7a0152e4c1c968c4a3792298f9858e486e77615167788b115"
+    },
+    {
+      "path": "simulator/index.html",
+      "sha256": "d4fa031763c57b8515d67d4444177769a020867fe6b56e43f38a6bb603b4d093"
+    },
+    {
+      "path": "simulator/README.md",
+      "sha256": "21453128209ba762c38ed4cf25e16eb4642439144c6604cab5eec56c4206ccd6"
+    },
+    {
+      "path": "simulator/styles.css",
+      "sha256": "3a72672c9e0258cc8f7a50c7acabce1ebd3d1bc3ca0b95aa0c629dec5b5cb4c7"
+    },
+    {
+      "path": "simulator/VALIDATION.md",
+      "sha256": "83bac4b4bcddfd69a289e5588aafd8d2ac7dcc99b9aa04e41e8b7dee5182cd38"
     },
     {
       "path": "SOURCES.md",

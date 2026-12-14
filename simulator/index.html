@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voice migration readiness · Example Enterprise</title>
+<link rel="stylesheet" href="styles.css">
+<script defer src="app.js"></script>
+<header>Example Enterprise &nbsp; / &nbsp; Voice operations</header>
+<main>
+<h1>Migration readiness</h1>
+<p>Advise the customer change owner. Review the evidence, make a decision and reconsider it when new information arrives.</p>
+<p class="notice">Synthetic educational simulation · No live services or authorization. Refresh clears your work.</p>
+<div id="start" hidden>
+<img src="assets/migration-lifecycle.svg" alt="Review scope and evidence, authorize or hold, verify service, then seek acceptance.">
+<label for="case">Choose a decision exercise</label>
+<select id="case"></select>
+<button id="begin">Open briefing</button>
+</div>
+<p id="status" role="status">Loading synthetic records…</p>
+<noscript>Enable JavaScript to use this simulator.</noscript>
+<section id="desk" hidden>
+<h2 id="heading" tabindex="-1"></h2>
+<div id="panel"></div>
+<form id="form">
+<fieldset id="choices"></fieldset>
+<button>Record decision</button>
+</form>
+<div id="response" tabindex="-1" hidden></div>
+<button id="next" hidden>Continue</button>
+</section>
+<section id="result" hidden>
+<h2 id="score" tabindex="-1"></h2>
+<pre id="memo"></pre>
+<button id="text">Decision report (.txt)</button>
+<button id="csv">Readiness register (.csv)</button>
+<button id="print">Print or save PDF</button>
+</section>
+</main>
+<footer><a href="../docs/CASE.md">Case</a> · <a href="../docs/WAVES.md">Wave rules</a> · <a href="../docs/CUTOVER.md">Recovery</a> · <a href="../data/raci.csv">Responsibilities</a></footer>
+</html>

@@ -1,0 +1,30 @@
+[
+  {
+    "name":"Pilot authorization","wave":"W1",
+    "rounds":[
+      ["Normal calls passed. No current recovery demonstration or service sign-off is available. The window can be postponed.",{"6":"Unknown","7":"Incomplete","9":"Incomplete"},"Defer","Obtain recovery evidence, service sign-off and a fresh decision before activation."],
+      ["Engineering has demonstrated recovery. Service owners accepted the scoped tests and the customer approved the window. No open conditions remain.",{},"Proceed","Proceed only with the 100 approved standard IDs. The next wave needs its own review."]
+    ]
+  },
+  {
+    "name":"Complex services","wave":"W2",
+    "rounds":[
+      ["The pilot passed. Queue test evidence has expired and special-service ownership is unresolved. A separately reviewed standard-only subset is possible. Recommend the narrowest path that preserves progress.",{"1":"Unknown","5":"Expired","7":"Incomplete","9":"Incomplete"},"Reduce scope","Hold W2. Request a reconciled subset, new carrier agreement, service evidence and customer approval before any work."],
+      ["Independent full-wave retest and owner acceptance now cover all W2 categories. Change approval requires a noncritical status summary from the project manager by the next business day.",{},"Proceed with conditions","Record the approved reporting condition and deadline. Mandatory scope and acceptance checks are complete."]
+    ]
+  },
+  {
+    "name":"Partial activation","wave":"W1",
+    "rounds":[
+      ["Of 100 planned, 96 activated. Of those, 92 passed and 4 failed. Another 4 await activation. A critical outage exceeds your authority.",{"5":"Failed","7":"Incomplete"},"Escalate","Pause later waves. The incident owner coordinates service recovery with engineering and providers. Track eight unresolved IDs."],
+      ["The four pending activations completed and the four failed services recovered. All 100 now pass. Business acceptance is still missing. No further incident escalation is required.",{"7":"Incomplete"},"Defer","Keep the next wave on hold until service acceptance and a separate readiness review are recorded."]
+    ]
+  },
+  {
+    "name":"Executive closeout","wave":"W5",
+    "rounds":[
+      ["All 3,000 Wave 5 identifiers activated. A legacy line has an unknown owner. The sponsor must decide on residual business exposure. How should the change team obtain that decision?",{"1":"Unknown","7":"Incomplete","9":"Incomplete"},"Escalate","Escalate exposure to the sponsor. Keep the legacy service until the dependency is resolved and retirement authorized."],
+      ["The owner verified dependency removal. Support, billing, contracts, recovery and business acceptance are reconciled. The sponsor signed off and the customer authorized the specific disconnection.",{},"Proceed","Only the specifically authorized legacy service may be retired. Record closure evidence."]
+    ]
+  }
+]

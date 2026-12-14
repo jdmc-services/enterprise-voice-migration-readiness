@@ -36,9 +36,17 @@ if (-not $SkipManifest) {
 }
 # Findings report location only, never the potentially sensitive value.
 $patterns = @('gh[pousr]_[A-Za-z0-9]{30,}', 'github_pat_[A-Za-z0-9_]{30,}', 'AKIA[A-Z0-9]{16}', '-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----', '(?i)(password|api_key|client_secret)\s*[:=]\s*["''][^"'']{8,}["'']', '\+[0-9][0-9 ().-]{8,}[0-9]', '\b[0-9]{10,15}\b', '(?i)\b[A-Z0-9._%+-]+@(?!users\.noreply\.github\.com\b)[A-Z0-9.-]+\.[A-Z]{2,}\b')
+$simulatorAssets = @(
+    'simulator/index.html',
+    'simulator/styles.css',
+    'simulator/app.js',
+    'simulator/assets/enterprise-voice-architecture.svg',
+    'simulator/assets/migration-lifecycle.svg'
+)
 foreach ($file in $files) {
+    $relative = $file.FullName.Substring($Root.TrimEnd([char[]]'\/').Length + 1).Replace('\','/')
     if ($file.Name -eq 'repository-manifest.json') { continue }
-    Assert-True ($file.Extension -in @('.md','.csv','.ps1','.json') -or $file.Name -in @('LICENSE','.gitignore')) "Unexpected file type: $($file.Name)"
+    Assert-True ($file.Extension -in @('.md','.csv','.ps1','.json') -or $file.Name -in @('LICENSE','.gitignore') -or $relative -cin $simulatorAssets) "Unexpected file type: $($file.Name)"
     $lineNumber = 0
     foreach ($line in @(Get-Content -LiteralPath $file.FullName)) {
         $lineNumber++
