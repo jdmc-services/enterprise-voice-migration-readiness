@@ -2,6 +2,10 @@
   "schema": 1,
   "files": [
     {
+      "path": "_layouts/default.html",
+      "sha256": "07647ce1d71dd94e85d1730d69fea378b78fc020c145b8ca9e39d2341106c458"
+    },
+    {
       "path": ".gitignore",
       "sha256": "e534740fff39873b44a54bd3564ecb6ee52fe4776ae199f108841f96eb2ebf1e"
     },
@@ -103,7 +107,7 @@
     },
     {
       "path": "scripts/validate-repository.ps1",
-      "sha256": "630d0a5a8425e816fd1d690e53aab6e2b2100a843f38f496931814549bde2724"
+      "sha256": "d38fdc604c26bfbb43cc407a05922f3177c58a2008978b6be9c5e90ddb06cd22"
     },
     {
       "path": "simulator/app.js",
