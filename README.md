@@ -14,6 +14,11 @@ and students developing practical infrastructure skills.
 > This repository demonstrates planning methods—not a production
 > deployment or verified client outcome.
 
+**[Migration Readiness Decision Simulator](simulator/index.html)**
+
+Practice four fictional migration decisions, from pilot approval to service retirement.
+On GitHub, follow the [local setup instructions](simulator/README.md) to run the simulator in your browser.
+
 ---
 
 ## ⚡ Try It: Is This Migration Wave Ready?
