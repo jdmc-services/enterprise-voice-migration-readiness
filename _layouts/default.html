@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="{{ page.lang | default: site.lang | default: 'en-US' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% seo %}
+  <link rel="stylesheet" href="{{ '/assets/css/style.css?v=' | append: site.github.build_revision | relative_url }}">
+  {% include head-custom.html %}
+  <style>
+    .markdown-body a[href] {
+      text-decoration: underline;
+      text-underline-offset: 0.16em;
+      overflow-wrap: anywhere;
+    }
+    .markdown-body table:focus,
+    .markdown-body a[href]:focus {
+      outline: 3px solid #064b92;
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container-lg px-3 my-5 markdown-body">
+    {% if site.title and site.title != page.title %}
+      <header><h1><a href="{{ '/' | absolute_url }}">{{ site.title | escape }}</a></h1></header>
+    {% endif %}
+    <main>
+      {{ content }}
+    </main>
+    {% if site.github.private != true and site.github.license %}
+      <footer class="footer border-top border-gray-light mt-5 pt-3 text-right text-gray">
+        This site is open source. {% github_edit_link "Improve this page" %}.
+      </footer>
+    {% endif %}
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.1.0/anchor.min.js" integrity="sha256-lZaRhKri35AyJSypXXs4o6OPFTbTmUoltBbDCbdzegg=" crossorigin="anonymous"></script>
+  <script>if (window.anchors) window.anchors.add();</script>
+  <script>
+    // Keep wide tables keyboard-scrollable without adding stops for tables that fit.
+    const tables = document.querySelectorAll('main table:not([tabindex])');
+    function updateTableFocus() {
+      tables.forEach(table => {
+        if (table.scrollWidth > table.clientWidth) table.tabIndex = 0;
+        else table.removeAttribute('tabindex');
+      });
+    }
+    updateTableFocus();
+    window.addEventListener('resize', updateTableFocus);
+  </script>
+</body>
+</html>

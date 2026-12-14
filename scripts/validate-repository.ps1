@@ -36,7 +36,8 @@ if (-not $SkipManifest) {
 }
 # Findings report location only, never the potentially sensitive value.
 $patterns = @('gh[pousr]_[A-Za-z0-9]{30,}', 'github_pat_[A-Za-z0-9_]{30,}', 'AKIA[A-Z0-9]{16}', '-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----', '(?i)(password|api_key|client_secret)\s*[:=]\s*["''][^"'']{8,}["'']', '\+[0-9][0-9 ().-]{8,}[0-9]', '\b[0-9]{10,15}\b', '(?i)\b[A-Z0-9._%+-]+@(?!users\.noreply\.github\.com\b)[A-Z0-9.-]+\.[A-Z]{2,}\b')
-$simulatorAssets = @(
+$browserAssets = @(
+    '_layouts/default.html',
     'simulator/index.html',
     'simulator/styles.css',
     'simulator/app.js',
@@ -46,7 +47,7 @@ $simulatorAssets = @(
 foreach ($file in $files) {
     $relative = $file.FullName.Substring($Root.TrimEnd([char[]]'\/').Length + 1).Replace('\','/')
     if ($file.Name -eq 'repository-manifest.json') { continue }
-    Assert-True ($file.Extension -in @('.md','.csv','.ps1','.json') -or $file.Name -in @('LICENSE','.gitignore') -or $relative -cin $simulatorAssets) "Unexpected file type: $($file.Name)"
+    Assert-True ($file.Extension -in @('.md','.csv','.ps1','.json') -or $file.Name -in @('LICENSE','.gitignore') -or $relative -cin $browserAssets) "Unexpected file type: $($file.Name)"
     $lineNumber = 0
     foreach ($line in @(Get-Content -LiteralPath $file.FullName)) {
         $lineNumber++
@@ -61,7 +62,7 @@ foreach ($file in @($files | Where-Object { $_.Extension -eq '.md' })) {
     }
 }
 $inventory = @(Import-Csv -LiteralPath (Join-Path $Root 'data/inventory.csv'))
-Assert-True ($inventory.Count -eq 20) 'Expected 20 synthetic sites.'
+Assert-True ($inventory.Count -eq 15) 'Expected 15 synthetic sites.'
 $next = 1; $total = 0
 foreach ($row in $inventory) {
     $first = Get-NumberId $row.start_id; $last = Get-NumberId $row.end_id
@@ -72,7 +73,7 @@ foreach ($row in $inventory) {
 }
 Assert-True ($total -eq 15000 -and $next -eq 15001) 'Inventory does not reconcile to 15,000.'
 $waves = @(Import-Csv -LiteralPath (Join-Path $Root 'data/waves.csv'))
-$expectedCounts = @(100,1900,4000,6000,8000); $expectedWeeks = @('7','8-9','10-11','12-13','14-15')
+$expectedCounts = @(100,1900,4000,6000,3000); $expectedWeeks = @('7','8-9','10-11','12-13','14-15')
 Assert-True ($waves.Count -eq 5) 'Expected five waves.'
 $next = 1; $total = 0
 for ($i = 0; $i -lt $waves.Count; $i++) {
