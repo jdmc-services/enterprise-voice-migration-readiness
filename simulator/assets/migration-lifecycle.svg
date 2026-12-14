@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 192"><title>Decision sequence</title>
+<rect width="340" height="192" rx="14" fill="#142f45"/>
+<text x="170" y="30" font-family="sans-serif" font-size="16" text-anchor="middle" fill="white">Scope and evidence</text>
+<path d="M170 36v17m-5-5 5 5 5-5" stroke="#70dfc5" stroke-width="2" fill="none"/>
+<text x="170" y="78" font-family="sans-serif" font-size="16" text-anchor="middle" fill="white">Authorize or hold</text>
+<path d="M170 84v17m-5-5 5 5 5-5" stroke="#70dfc5" stroke-width="2" fill="none"/>
+<text x="170" y="126" font-family="sans-serif" font-size="16" text-anchor="middle" fill="white">Verify service</text>
+<path d="M170 132v17m-5-5 5 5 5-5" stroke="#70dfc5" stroke-width="2" fill="none"/>
+<text x="170" y="174" font-family="sans-serif" font-size="16" text-anchor="middle" fill="white">Business acceptance</text>
+</svg>
