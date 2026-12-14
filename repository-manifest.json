@@ -95,7 +95,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "e48e0f3b9bab4567bdf3cee0239d16460176f6c8e0c5aa276df7559fc9e57302"
+      "sha256": "3306b61bed7907a62f01233e71db344e8f05c2fc342f39acda2afaef7978c7f0"
     },
     {
       "path": "scripts/update-manifest.ps1",
@@ -151,7 +151,7 @@
     },
     {
       "path": "START-HERE.md",
-      "sha256": "fe022fa3cc537e91309e3c285701e951369f10bcaaa6b846f34964224d6b7b9e"
+      "sha256": "a8dfb9d309bd2078a8ee64f16e7d6ca6f182cca8defdc951ad8ab474da2f7d6f"
     },
     {
       "path": "START-PUBLISH.md",
