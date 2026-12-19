@@ -2,6 +2,8 @@
 
 **Plan the migration. Protect service continuity. Verify the outcome.**
 
+In this [fictional case](docs/CASE.md), a team plans to move **15,000 direct inward dialing (DID) numbers** across 15 sites from time-division multiplexing (TDM) circuits to Session Initiation Protocol (SIP) trunks.
+
 Explore how to organize an enterprise voice migration, identify
 dependencies, assign accountability, and make evidence-based
 go/no-go decisions.
@@ -232,9 +234,21 @@ Submit a short readiness brief containing:
 
 ---
 
-## Learning objective
+## 🧭 Practice with the inventory
 
-Practice assessing migration readiness with fictional data.
+Use the [wave plan](data/waves.csv) to check how many DIDs remain after
+the 100-number pilot. Then compare the pilot with the [site inventory](data/inventory.csv).
+Which service categories still need their first test before Wave 2?
+
+<details>
+<summary>Check your reasoning</summary>
+
+14,900 DIDs remain across four waves. The pilot covers only standard numbers
+at the first site. Ask for separate evidence for contact-center routing,
+emergency location handling, and special-purpose devices before approving
+those services.
+
+</details>
 
 ---
 

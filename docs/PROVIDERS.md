@@ -13,6 +13,14 @@ Use the same requirements and evidence window for each candidate. The weights be
 
 Score each criterion 0–5 from documented evidence. Weighted score = sum(weight × score / 5), maximum 100. Unverified claims remain unscored; do not treat a blank as zero. Mandatory emergency, security and critical-service gates are pass/fail and cannot be compensated for by a low price or high total score.
 
-Lumen's public enterprise communication FAQ describes an intended exit from relevant enterprise voice/communications services, subject to obligations and future customer notices. It does not establish one shutdown date for every customer or a blanket exit from dedicated internet/network services. Confirm product, contract and notice details with the provider before presenting urgency to a prospect. See [SOURCES.md](../SOURCES.md).
+## Illustrative candidates
+
+| Candidate | Service model | Evidence to request |
+| --- | --- | --- |
+| Provider A | SIP trunking with a customer-managed SBC | Tested PBX and SBC versions, capacity limits and failover results |
+| Provider B | SIP trunking with a managed SBC | Change procedures, incident ownership and recovery times |
+| Provider C | Hosted voice with phased number porting | Port acceptance criteria and routing tests between migrated and remaining sites |
+
+These fictional examples illustrate how to compare offers. Confirm any TDM retirement deadline against the service notice and contract for each site.
 
 Disclose any referral or commercial interest before recommendations. A referral relationship does not prove technical suitability. Keep independent requirements, evidence and customer decision rights visible.

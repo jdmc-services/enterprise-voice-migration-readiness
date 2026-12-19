@@ -27,7 +27,7 @@
     },
     {
       "path": "data/risks.csv",
-      "sha256": "3378f1a24b551d8d47c1f489ddc05f6f38dc416e3638b03389b5657308b027fe"
+      "sha256": "9ed8504483fea3b7cc8880743a76f16113e1d2e79e6ade9c760ecdba636f77f8"
     },
     {
       "path": "data/waves.csv",
@@ -71,7 +71,7 @@
     },
     {
       "path": "docs/PROVIDERS.md",
-      "sha256": "6732700e49a332cd18f998f33da941f7307b3ba5874761f4d8f190508bbf61eb"
+      "sha256": "50b68b1d88ab0e0c7c253dd41ad455edd134e0b14cac866c852ea69260f388e7"
     },
     {
       "path": "docs/QUALIFICATION.md",
@@ -99,7 +99,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "3306b61bed7907a62f01233e71db344e8f05c2fc342f39acda2afaef7978c7f0"
+      "sha256": "367513511726ce2dba74ae63de5f58db1923bfedf814d9e62c1fb0d71bec497e"
     },
     {
       "path": "scripts/update-manifest.ps1",
@@ -151,7 +151,7 @@
     },
     {
       "path": "SOURCES.md",
-      "sha256": "d458c9789d9389f5f967d7767c44b64148a6a17b9d3cd273fd74d55b8eabcd55"
+      "sha256": "a3257e2b1a4e242d0536fc05e6f3b23cbeb87808d74f9c86aae2aac43617c56c"
     },
     {
       "path": "START-HERE.md",

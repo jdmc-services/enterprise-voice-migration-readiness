@@ -4,7 +4,7 @@ R02,Inventory errors,Missing or duplicated IDs,Unplanned service loss or incorre
 R03,Partial port,Only part of order activates,Split routing and failed transfers,Carrier,Reconcile each activated ID and hold next wave,Mismatch in accepted versus activated scope,High
 R04,Routing and identity,Dial-plan or signaling mismatch,Failed calls or wrong identity,Engineering,End-to-end inbound outbound transfer and identity tests,Critical route fails,Medium
 R05,Toll-free transfer,Separate process overlooked,Inbound business calls fail,Carrier,Separate ownership process and test plan,Missing transfer acceptance,Medium
-R06,Avaya/SBC incompatibility,Unsupported release codec certificate or capacity,Call failures and degraded quality,Engineering,Exact versions evidence capacity and interoperability tests,Unresolved representative test failure,Medium
+R06,PBX/SBC incompatibility,Unsupported release codec certificate or capacity,Call failures and degraded quality,Engineering,Exact versions evidence capacity and interoperability tests,Unresolved representative test failure,Medium
 R07,Emergency calling,Incorrect location routing notification or callback,Life-safety exposure and noncompliance,Customer emergency owner,Specialist review and coordinated approved tests,Missing evidence or any emergency failure,High
 R08,Recording,Integration or retention mismatch,Missing recordings or unauthorized access,Security,Authorized end-to-end recording and access tests,Required recording missing or exposed,Medium
 R09,Fax and special lines,Device power analog or signaling dependency,Loss of critical device function,Customer service owner,Classify owners and test supported paths,Unknown critical device or failed test,High
