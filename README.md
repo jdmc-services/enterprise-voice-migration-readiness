@@ -311,6 +311,11 @@ recorded results, and limitations.
 The validation script is available at
 [scripts/validate-repository.ps1](scripts/validate-repository.ps1).
 
+The GitHub Actions repository validation workflow is configured to run the validator
+and publishing tests on pushes and pull requests. A normal checkout is supported;
+root Git metadata is excluded from package validation. The workflow has read-only
+repository permissions and no publication step.
+
 When files covered by the integrity manifest change,
 review those changes and update the manifest before expecting
 the default integrity check to pass.

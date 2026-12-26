@@ -1,5 +1,5 @@
 [CmdletBinding()]
-param([string]$Root = (Split-Path -Parent $PSScriptRoot), [switch]$SkipManifest)
+param([string]$Root = (Split-Path -Parent $PSScriptRoot), [switch]$SkipManifest, [switch]$PassThruFiles)
 $ErrorActionPreference = 'Stop'
 $Root = [IO.Path]::GetFullPath($Root)
 function Assert-True($Condition, [string]$Message) { if (-not $Condition) { throw $Message } }
@@ -7,12 +7,24 @@ function Get-NumberId([string]$Id) {
     Assert-True ($Id -match '^NUM-([0-9]{5})$') "Invalid synthetic identifier: $Id"
     return [int]$Matches[1]
 }
-$files = @(Get-ChildItem -LiteralPath $Root -Recurse -Force -File)
-Assert-True ($files.Count -gt 0) 'The repository folder is empty.'
-foreach ($item in @(Get-ChildItem -LiteralPath $Root -Recurse -Force)) {
-    Assert-True (-not ($item.Attributes -band [IO.FileAttributes]::ReparsePoint)) "Linked paths are not allowed: $($item.FullName)"
-    Assert-True ($item.Name -ne '.git') 'Use the clean extracted package, not an existing Git working tree.'
+# Walk each directory explicitly: never descend into links or root Git metadata.
+# A normal Git checkout is allowed; nested Git metadata and linked paths are not.
+function Get-RepositoryFiles([string]$Directory, [bool]$AtRoot) {
+    foreach ($item in @(Get-ChildItem -LiteralPath $Directory -Force)) {
+        Assert-True (-not ($item.Attributes -band [IO.FileAttributes]::ReparsePoint)) "Linked paths are not allowed: $($item.FullName)"
+        if ($item.Name -ieq '.git') {
+            Assert-True ($AtRoot -and $item.Name -ceq '.git' -and $item.PSIsContainer) 'Only a normal root Git metadata directory is supported; nested Git metadata and Git pointer files are not allowed.'
+            Assert-True ((Test-Path -LiteralPath (Join-Path $item.FullName 'HEAD') -PathType Leaf) -and (Test-Path -LiteralPath (Join-Path $item.FullName 'objects') -PathType Container)) 'Root Git metadata does not resemble a normal checkout.'
+            continue
+        }
+        if ($item.PSIsContainer) { Get-RepositoryFiles $item.FullName $false }
+        else { $item }
+    }
 }
+$rootItem = Get-Item -LiteralPath $Root -Force
+Assert-True ($rootItem.PSIsContainer -and -not ($rootItem.Attributes -band [IO.FileAttributes]::ReparsePoint)) 'The repository root must be a normal directory.'
+$files = @(Get-RepositoryFiles $Root $true)
+Assert-True ($files.Count -gt 0) 'The repository folder is empty.'
 if (-not $SkipManifest) {
     $manifestPath = Join-Path $Root 'repository-manifest.json'
     Assert-True (Test-Path -LiteralPath $manifestPath) 'Missing repository-manifest.json. Obtain the complete package.'
@@ -22,7 +34,7 @@ if (-not $SkipManifest) {
     $seen = @{}
     foreach ($entry in $entries) {
         $path = [string]$entry.path
-        Assert-True ($path -match '^[A-Za-z0-9_.\-/]+$' -and $path -notmatch '(^|/)\.\.(/|$)' -and $path -notmatch '^/' -and $path -ne 'repository-manifest.json') "Unsafe manifest path: $path"
+        Assert-True ($path -match '^[A-Za-z0-9_.\-/]+$' -and $path -notmatch '(^|/)(\.\.|\.|\.git)(/|$)' -and $path -notmatch '^/' -and $path -ne 'repository-manifest.json') "Unsafe manifest path: $path"
         Assert-True (-not $seen.ContainsKey($path)) "Duplicate manifest path: $path"
         $seen[$path] = $true
         $local = Join-Path $Root $path
@@ -36,18 +48,19 @@ if (-not $SkipManifest) {
 }
 # Findings report location only, never the potentially sensitive value.
 $patterns = @('gh[pousr]_[A-Za-z0-9]{30,}', 'github_pat_[A-Za-z0-9_]{30,}', 'AKIA[A-Z0-9]{16}', '-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----', '(?i)(password|api_key|client_secret)\s*[:=]\s*["''][^"'']{8,}["'']', '\+[0-9][0-9 ().-]{8,}[0-9]', '\b[0-9]{10,15}\b', '(?i)\b[A-Z0-9._%+-]+@(?!users\.noreply\.github\.com\b)[A-Z0-9.-]+\.[A-Z]{2,}\b')
-$browserAssets = @(
+$allowedExtraFiles = @(
     '_layouts/default.html',
     'simulator/index.html',
     'simulator/styles.css',
     'simulator/app.js',
     'simulator/assets/enterprise-voice-architecture.svg',
-    'simulator/assets/migration-lifecycle.svg'
+    'simulator/assets/migration-lifecycle.svg',
+    '.github/workflows/validate-repository.yml'
 )
 foreach ($file in $files) {
     $relative = $file.FullName.Substring($Root.TrimEnd([char[]]'\/').Length + 1).Replace('\','/')
-    if ($file.Name -eq 'repository-manifest.json') { continue }
-    Assert-True ($file.Extension -in @('.md','.csv','.ps1','.json') -or $file.Name -in @('LICENSE','.gitignore') -or $relative -cin $browserAssets) "Unexpected file type: $($file.Name)"
+    if ($relative -eq 'repository-manifest.json') { continue }
+    Assert-True ($file.Extension -in @('.md','.csv','.ps1','.json') -or $file.Name -in @('LICENSE','.gitignore') -or $relative -cin $allowedExtraFiles) "Unexpected file type: $($file.Name)"
     $lineNumber = 0
     foreach ($line in @(Get-Content -LiteralPath $file.FullName)) {
         $lineNumber++
@@ -104,3 +117,6 @@ Assert-True ($cost.Count -eq 5 -and $cost.billable_seats -eq 12000 -and $cost.ba
 $monthly = $cost.billable_seats * ($cost.baseline_monthly - $cost.target_monthly)
 Assert-True ($monthly * 12 -eq 288000 -and ($cost.implementation + $cost.overlap) / $monthly -eq 12.5) 'Cost/payback calculation failed.'
 Write-Host 'PASS: integrity, selected sensitive patterns, local links, 15,000 IDs, wave coverage/schedule, RACI, risk fields and costs.'
+
+# Used by manifest regeneration after all non-manifest checks have passed.
+if ($PassThruFiles) { $files }

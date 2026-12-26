@@ -56,6 +56,8 @@ function Invoke-Publication {
     }
     if ($Owner -notmatch '^[A-Za-z0-9][A-Za-z0-9-]{0,38}$' -or $Name -notmatch '^[A-Za-z0-9][A-Za-z0-9._-]{0,99}$') { throw 'Use a valid personal GitHub account and repository name.' }
     $Root = [IO.Path]::GetFullPath($Root)
+    # Publishing still requires a clean extracted package, not an existing checkout.
+    if (@(Get-ChildItem -LiteralPath $Root -Force | Where-Object { $_.Name -ieq '.git' }).Count -gt 0) { throw 'Use the clean extracted package, not an existing Git working tree.' }
     & (Join-Path $Root 'scripts/validate-repository.ps1') -Root $Root
     $manifestPath = Join-Path $Root 'repository-manifest.json'
     $manifest = Get-Content -LiteralPath $manifestPath -Raw | ConvertFrom-Json

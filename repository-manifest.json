@@ -6,12 +6,16 @@
       "sha256": "07647ce1d71dd94e85d1730d69fea378b78fc020c145b8ca9e39d2341106c458"
     },
     {
+      "path": ".github/workflows/validate-repository.yml",
+      "sha256": "17a7ba4a6b6b19782a705ef5ece2312d50571eb0c6ae0d233eddaeab117e81a7"
+    },
+    {
       "path": ".gitignore",
       "sha256": "e534740fff39873b44a54bd3564ecb6ee52fe4776ae199f108841f96eb2ebf1e"
     },
     {
       "path": "CONTRIBUTING.md",
-      "sha256": "a8405a0d676f82e209de7f5f1f656808c0a6c88d4fb59fb1dbfc566df1f11c41"
+      "sha256": "498f3f5105ab66b24e71d0f7e38cdbd5c21c6828eec3d7c989c69aa4d8327575"
     },
     {
       "path": "data/cost-assumptions.csv",
@@ -95,19 +99,19 @@
     },
     {
       "path": "publish-repository.ps1",
-      "sha256": "8f6f9b9898e4aeed126805c646df19170c5d49a7059892c5b890a9bb2eacd3c3"
+      "sha256": "7e640be89cf294bcaadfbb4ce79f49ede6f466e8781e77a2f23cf09296bf2221"
     },
     {
       "path": "README.md",
-      "sha256": "367513511726ce2dba74ae63de5f58db1923bfedf814d9e62c1fb0d71bec497e"
+      "sha256": "5ca8b18f5f92aa0126c1a31d68b5376f4cf0c03408584ec29da19bba521630a2"
     },
     {
       "path": "scripts/update-manifest.ps1",
-      "sha256": "57e5e9019b0e9c0ce00c15d85e0a4d79801f7384196486f5e11cce504c5399a9"
+      "sha256": "a87173d57ef39bd296b94ae28e304bfb0f53d47dfb48dccf5d4fa356b0e1c5bc"
     },
     {
       "path": "scripts/validate-repository.ps1",
-      "sha256": "5bb5ae15de53ff6f1c6c9d2a63fafbfeb72c32b83745798360893df20a1a6778"
+      "sha256": "bc4c82e9553a638f88b948dfbcfc115fdf86a9c2125b7bacf38dc5893851e730"
     },
     {
       "path": "simulator/app.js",
@@ -163,7 +167,7 @@
     },
     {
       "path": "tests/test-publishing.ps1",
-      "sha256": "50d200b5ac99e4f21cd30464c55fe5152b17d58dd4edf25ce30b43b2f1b50cd3"
+      "sha256": "285de2b49db1da9973e2e84415a3aece9b9bed22d9a9bd8878bd0168ae5e72ed"
     },
     {
       "path": "VALIDATION.md",

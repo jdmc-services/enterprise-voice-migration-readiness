@@ -11,7 +11,11 @@ function New-Fixture {
     $parent = Join-Path $script:testBase ([guid]::NewGuid().ToString('N'))
     $null = New-Item -ItemType Directory -Path $parent
     $root = Join-Path $parent 'package'
-    Copy-Item -LiteralPath $package -Destination $root -Recurse -Force
+    $null = New-Item -ItemType Directory -Path $root
+    # CI runs from a checkout. Fixtures contain the package, not its Git metadata.
+    foreach ($item in @(Get-ChildItem -LiteralPath $package -Force | Where-Object { $_.Name -ine '.git' })) {
+        Copy-Item -LiteralPath $item.FullName -Destination $root -Recurse -Force
+    }
     $script:fake = @{ Calls = (New-Object Collections.ArrayList); Exists=$false; Public=$false; Remote=''; Commit=('a' * 40); Account='normal'; Lookup='normal'; AuthFail=$false; MissingGit=$false; MissingGh=$false; PushFails=0; CreateFails=0; PostCreateEmpty=$false; LostAck=$false; RealGit=$false }
     return $root
 }
@@ -177,6 +181,39 @@ try {
     Test-Case 'personal email findings are blocked without printing the value' {
         $r=New-Fixture; Add-Content -LiteralPath (Join-Path $r 'README.md') -Value ('person'+'@'+'example.invalid')
         Expect-Failure { & (Join-Path $r 'scripts/validate-repository.ps1') -Root $r -SkipManifest 6>$null } 'sensitive content'
+    }
+    Test-Case 'normal checkout validation and manifest regeneration exclude only root Git metadata' {
+        $r=New-Fixture
+        $null = & git -C $r init
+        Assert-Test ($LASTEXITCODE -eq 0) 'Could not initialize local test checkout.'
+        & (Join-Path $r 'scripts/validate-repository.ps1') -Root $r 6>$null
+        & (Join-Path $r 'scripts/update-manifest.ps1') -Root $r 6>$null
+        $m=Get-Content -LiteralPath (Join-Path $r 'repository-manifest.json') -Raw | ConvertFrom-Json
+        Assert-Test (@($m.files | Where-Object { $_.path -match '(^|/)\.git(/|$)' }).Count -eq 0) 'Manifest includes Git metadata.'
+        Assert-Test ($m.files.path -contains '.github/workflows/validate-repository.yml') 'Workflow absent from manifest.'
+        & (Join-Path $r 'scripts/validate-repository.ps1') -Root $r 6>$null
+        Expect-Failure { Invoke-Publication -Root $r -Runner $script:runner 6>$null } 'clean extracted package'
+        Assert-Test ($script:fake.Calls.Count -eq 0) 'Publisher called a tool on a checkout.'
+    }
+    Test-Case 'nested Git metadata and arbitrary YAML remain blocked' {
+        $r=New-Fixture; $null=New-Item -ItemType Directory -Path (Join-Path $r 'docs/.git')
+        Expect-Failure { & (Join-Path $r 'scripts/validate-repository.ps1') -Root $r -SkipManifest 6>$null } 'nested Git metadata'
+        $r=New-Fixture; Set-Content -LiteralPath (Join-Path $r 'extra.yml') -Value 'unexpected: true'
+        Expect-Failure { & (Join-Path $r 'scripts/validate-repository.ps1') -Root $r -SkipManifest 6>$null } 'Unexpected file type'
+    }
+    Test-Case 'workflow YAML is subject to sensitive-content checks' {
+        $r=New-Fixture
+        Add-Content -LiteralPath (Join-Path $r '.github/workflows/validate-repository.yml') -Value ('# ' + 'gh'+'p_'+('X'*36))
+        Expect-Failure { & (Join-Path $r 'scripts/validate-repository.ps1') -Root $r -SkipManifest 6>$null } 'sensitive content'
+    }
+    Test-Case 'broken local link fails even with matching manifest' {
+        $r=New-Fixture; $readme=Join-Path $r 'README.md'
+        Add-Content -LiteralPath $readme -Value '[broken](missing-ci-fixture.md)'
+        $mp=Join-Path $r 'repository-manifest.json'
+        $m=Get-Content -LiteralPath $mp -Raw | ConvertFrom-Json
+        ($m.files | Where-Object { $_.path -eq 'README.md' }).sha256=(Get-FileHash -LiteralPath $readme -Algorithm SHA256).Hash.ToLowerInvariant()
+        [IO.File]::WriteAllText($mp,($m | ConvertTo-Json -Depth 5))
+        Expect-Failure { & (Join-Path $r 'scripts/validate-repository.ps1') -Root $r 6>$null } 'Broken/unsupported local link'
     }
     Test-Case 'real local Git commit with all remote writes mocked' {
         $r=New-Fixture; $script:fake.RealGit=$true; Run-Publish $r; Run-Publish $r
