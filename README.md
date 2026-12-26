@@ -23,6 +23,24 @@ On GitHub, follow the [local setup instructions](simulator/README.md) to run the
 
 ---
 
+## Review in two minutes
+
+- [Executive and technical reading routes](START-HERE.md) — scope, business
+  assumptions, dependencies, readiness and recovery.
+- [Repository validation workflow](.github/workflows/validate-repository.yml) —
+  automated integrity, sensitive-pattern, link, data and publishing regression checks.
+  See the [GitHub Actions run history](https://github.com/jdmc-services/enterprise-voice-migration-readiness/actions).
+- Successful hosted CI (December 26, 2026) — [clean commit](https://github.com/jdmc-services/enterprise-voice-migration-readiness/commit/019fc0b30000cf08c2d8b9174766e945ffae485c) —
+  validator passed and **32/32 regression test groups passed**, with remote publishing writes mocked.
+- Expected negative CI (December 26, 2026) — [temporary test commit](https://github.com/jdmc-services/enterprise-voice-migration-readiness/commit/ba48fd200f9da331a31db188790b06c9ff174463) —
+  a deliberately broken link on an isolated temporary branch was rejected; the branch
+  was deleted without merging.
+
+These recorded checks validate the repository package and test logic, not a real
+voice network, service migration, provider interoperability or client outcome.
+
+---
+
 ## ⚡ Try It: Is This Migration Wave Ready?
 
 **Time:** 5–10 minutes  
@@ -305,8 +323,10 @@ Public references are recorded in [SOURCES.md](SOURCES.md).
 
 The documentation can be read directly on GitHub.
 
-Review [VALIDATION.md](VALIDATION.md) for the repository checks,
-recorded results, and limitations.
+Review [VALIDATION.md](VALIDATION.md) for the historical local validation record
+(October 11, 2026; 28 original publishing test groups), and the December 26, 2026
+hosted CI results linked above for the later 32-group suite. The dated original
+record is retained; these are distinct verification runs.
 
 The validation script is available at
 [scripts/validate-repository.ps1](scripts/validate-repository.ps1).

@@ -103,7 +103,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "5ca8b18f5f92aa0126c1a31d68b5376f4cf0c03408584ec29da19bba521630a2"
+      "sha256": "8dd1cbc5189656b06fc4cf4648571e4951017698f63d608e25dd168f4c861755"
     },
     {
       "path": "scripts/update-manifest.ps1",
